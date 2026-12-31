@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263c35">\n<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="365 Tage mit Gott">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<title>365 Tage mit Gott – Psalmenkalender</title>
+<style>
+:root{--green:#263c35;--green2:#385449;--cream:#f5f2e9;--paper:#fffefa;--ink:#24312b;--muted:#758078;--line:#e6e5dc;--gold:#c8a96a;--soft:#edf1eb}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer} .app{max-width:980px;margin:auto;min-height:100vh;background:var(--paper);box-shadow:0 0 35px #1c302011}
+header{background:var(--green);color:white;padding:25px clamp(18px,4vw,42px) 22px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font:600 13px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#dce7dc}
+h1{font-size:clamp(28px,5vw,43px);font-weight:normal;margin:22px 0 5px}header p{font:14px Arial,sans-serif;color:#d5dfd7;margin:0}
+main{padding:clamp(17px,4vw,38px)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}
+.tab,.secondary{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;user-select:none;-webkit-user-select:none;border:1px solid var(--line);background:white;border-radius:999px;padding:10px 16px;color:var(--green);font:600 13px Arial,sans-serif}
+.tab:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.hero{background:linear-gradient(135deg,#e9eee6,#f8f5eb);border-radius:18px;padding:25px;margin-bottom:22px}
+.kicker{font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green2)}
+.hero h2{font-size:clamp(25px,4vw,34px);font-weight:normal;margin:12px 0 8px}.hero p{font:14px/1.6 Arial,sans-serif;color:#526159;margin:0}
+.progressline{height:7px;background:#d9e0d7;border-radius:8px;overflow:hidden;margin-top:18px}.progressline span{display:block;height:100%;background:var(--green2);width:0}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font:12px Arial,sans-serif;color:var(--muted)}
+.section-title{font-size:23px;font-weight:normal;margin:28px 0 14px}
+.daycard{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff;margin-bottom:15px}
+.daymeta{font:700 11px Arial,sans-serif;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.daycard h2{font-size:30px;font-weight:normal;margin:10px 0 4px}.ref{font:13px Arial,sans-serif;color:var(--muted)}.bible-link{color:var(--green2);text-decoration:underline;text-decoration-color:#b9c9b9;text-underline-offset:3px;font-weight:600}.bible-link:hover{color:#172a22}
+.devotion{font-size:17px;line-height:1.75;margin-top:22px;white-space:pre-line}
+.devotion h3{font:700 12px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--green2);margin:23px 0 8px}
+.verse{border-left:3px solid var(--gold);padding:10px 16px;background:#faf8f1;font-size:18px;line-height:1.6}
+.quote blockquote{margin:24px 0 20px;padding:0 10px;text-align:center;font-size:clamp(20px,3vw,25px);line-height:1.5;font-style:italic;color:var(--green)}.question{background:var(--soft);border-radius:12px;padding:17px;font-size:16px;line-height:1.6}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.primary{border:0;background:var(--green);color:white;border-radius:999px;padding:12px 19px;font:600 13px Arial,sans-serif}
+.secondary{padding:11px 16px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.day{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:14px Arial,sans-serif}
+.day small{font-size:9px;color:var(--muted)}.day.available{border-color:#b9c9b9;background:#f2f6f0}.day.read{background:#e5eee4;border-color:#a9bea9}.day.today{outline:2px solid var(--gold);outline-offset:1px}.day.locked{color:#a7aaa5;background:#f6f6f3;cursor:not-allowed}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.month{padding:15px;border:1px solid var(--line);border-radius:12px;background:white;text-align:left;color:var(--ink)}
+.month strong{display:block;font-size:16px;font-weight:normal}.month small{font:11px Arial,sans-serif;color:var(--muted)}
+.notice{padding:14px 16px;background:#f7f5ed;border-radius:12px;color:#59645c;font:13px/1.5 Arial,sans-serif;margin:16px 0}
+input[type=file]{display:none}.settings-row{padding:16px 0;border-bottom:1px solid var(--line)}
+footer{padding:22px;text-align:center;color:var(--muted);font:11px Arial,sans-serif;border-top:1px solid var(--line)}
+@media(max-width:600px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{gap:4px}.day{border-radius:7px}.devotion{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="top"><div class="brand">Dein täglicher Begleiter</div><div style="font:12px Arial,sans-serif;color:#d5dfd7">PSALMEN · 365 TAGE</div></div>
+  <h1>365 Tage mit Gott</h1><p>Worte aus den Psalmen · Gott begegnen. Ihm vertrauen. Mit ihm leben.</p>
+</header>
+<main>
+<nav class="tabs" aria-label="Hauptnavigation" style="position:relative;z-index:5">
+<button type="button" class="tab active" data-view="home" aria-controls="content">Heute</button>
+<button type="button" class="tab" data-view="calendar" aria-controls="content">Kalender</button>
+<button type="button" class="tab" data-view="months" aria-controls="content">Monate</button>
+<button type="button" class="tab" data-view="saved" aria-controls="content">Lesezeichen</button>
+<button type="button" class="tab" data-view="settings" aria-controls="content">Einstellungen</button>
+</nav>
+<div id="content"></div>
+</main>
+<footer>365 Tage mit Gott · Dein persönlicher Psalmenkalender</footer>
+</div>
+<script>
+const MONTHS=[
+["Januar","Gott kennenlernen"],["Februar","Mit Gott unterwegs"],["März","Wenn das Leben schwierig wird"],
+["April","Leben mit Gott"],["Mai","Gottes Wort als Wegweiser"],["Juni","Wenn ich versage"],
+["Juli","Gott vertrauen"],["August","Beziehungen und Miteinander"],["September","Gott sieht mich"],
+["Oktober","Dankbar leben"],["November","Standhaft bleiben"],["Dezember","Gott gehört die Ehre"]
+];
+const MONTH_LENGTHS=[31,28,31,30,31,30,31,31,30,31,30,31];
+let DEVOTIONS = {};
+const KEY="psalmenkalender-v1";
+function load(){try{return JSON.parse(window.localStorage.getItem(KEY))||{}}catch(e){return {}}}
+let state=load();
+function save(){try{window.localStorage.setItem(KEY,JSON.stringify(state))}catch(e){/* Kalender bleibt auch ohne Speicher nutzbar. */}}
+function todayISO(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dayDiff(a,b){return Math.floor((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/86400000)}
+function initStart(){state.startDate="2027-01-01";save()}
+function unlocked(){return window.unlockedCount||0}
+function currentDay(){return Math.max(1, Math.min(365, window.unlockedCount||1))}
+function isRead(n){return (state.read||[]).includes(n)}
+function isSaved(n){return (state.saved||[]).includes(n)}
+function setView(v){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===v));render(v)}
+// iPad/Safari: zentrale Navigation für alle fünf Hauptreiter.
+document.addEventListener("click",function(event){
+ const tab=event.target.closest && event.target.closest("button.tab[data-view]");
+ if(!tab) return;
+ event.preventDefault();
+ setView(tab.getAttribute("data-view"));
+},false);
+
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function bibleUrl(ref){let path=String(ref).trim().replace(/\s+/g,"").replace(/\./g,"").replace(/[–—]/g,"-");return "https://www.bibleserver.com/SLT/"+encodeURI(path)}
+function refLink(ref){return `<a class="bible-link" href="${bibleUrl(ref)}" target="_blank" rel="noopener noreferrer" title="${esc(ref)} auf Bibleserver in Schlachter 2000 öffnen">${esc(ref)} ↗</a>`}
+function dayButton(n){let available=n<=unlocked(),read=isRead(n),cl=available?"available":"locked";if(read)cl+=" read";if(n===currentDay())cl+=" today";return `<button type="button" class="day ${cl}" ${available?`data-day="${n}"`:"disabled"}><span>${n}</span><small>${read?"✓":available?"Offen":"🔒"}</small></button>`}
+function render(view="home"){
+ const el=document.getElementById("content");
+ if(view==="home"){
+  if(unlocked()===0){el.innerHTML=`<section class="hero"><div class="kicker">Dein persönlicher Andachtsweg</div><h2>Dein Andachtsjahr beginnt bald.</h2><p>Am 1. Januar 2027 wird Tag 001 freigeschaltet. Danach öffnet sich jeden Tag eine neue Andacht. Bereits freigeschaltete Tage bleiben dauerhaft erreichbar.</p><div class="notice">Start: Freitag, 1. Januar 2027 · Monatsthema: Gott kennenlernen</div></section><h2 class="section-title">Deine erste Andacht</h2><div class="daycard"><div class="daymeta">TAG 001 · 01. JANUAR 2027</div><h2>Gott ist dein Schöpfer</h2><div class="ref">Psalm 139,13–16</div><p>Die erste Andacht wird am 1. Januar 2027 freigeschaltet.</p></div>`;return;}
+  let n=currentDay(),d=DEVOTIONS[n],readCount=(state.read||[]).length;
+  el.innerHTML=`<section class="hero"><div class="kicker">Dein persönlicher Andachtsweg</div><h2>Schön, dass du da bist.</h2><p>Jeden Tag wird eine neue Andacht freigeschaltet. Alle bisherigen Andachten bleiben für dich zugänglich.</p><div class="progressline"><span style="width:${readCount/365*100}%"></span></div><div class="stats"><span>Bis Tag ${unlocked()} geöffnet</span><span>${readCount} gelesen</span></div></section>
+  <div class="daycard"><div class="daymeta">HEUTE · TAG ${String(n).padStart(3,"0")}</div>${d?`<h2>${esc(d.title)}</h2><div class="ref">${refLink(d.ref)}</div>${devotionHTML(d,n)}`:`<h2>Deine heutige Andacht</h2><p class="ref">Tag ${n} · Inhalt folgt</p><div class="notice">Dieser Tag ist bereits freigeschaltet. Die Andacht wird ergänzt, sobald der redaktionelle Inhalt fertiggestellt ist.</div>`}</div>
+  <h2 class="section-title">Dein Weg durch die Psalmen</h2><div class="notice">Alle bis heute freigeschalteten Andachten bleiben dauerhaft zugänglich.</div>`;
+ }else if(view==="calendar"){
+  let offset=0;let months=MONTHS.map((m,i)=>{let start=offset+1,end=offset+MONTH_LENGTHS[i];offset=end;return `<h2 class="section-title">${m[0]} <span style="font-size:14px;color:#758078">· ${m[1]}</span></h2><div class="grid">${Array.from({length:MONTH_LENGTHS[i]},(_,j)=>dayButton(start+j)).join("")}</div>`}).join("");
+  el.innerHTML=`<div class="kicker">Alle Tage im Überblick</div><h2 class="section-title">Dein Andachtskalender</h2><div class="notice">Geöffnet: ${unlocked()} von 365 Tagen. Die zukünftigen Andachten werden täglich freigeschaltet.</div>${months}`;
+ }else if(view==="months"){
+  el.innerHTML=`<div class="kicker">Deine Jahresreise</div><h2 class="section-title">Zwölf Monate mit Gott</h2><div class="months">${MONTHS.map((m,i)=>`<button class="month" data-month="${i}"><strong>${m[0]}</strong><small>${m[1]} · ${MONTH_LENGTHS[i]} Tage</small></button>`).join("")}</div>`;
+ }else if(view==="saved"){
+  let arr=(state.saved||[]).filter(n=>n<=unlocked());
+  el.innerHTML=`<div class="kicker">Deine Merkliste</div><h2 class="section-title">Lesezeichen</h2>${arr.length?arr.map(n=>`<button class="month" style="width:100%;margin-bottom:8px" data-day="${n}"><strong>Tag ${String(n).padStart(3,"0")} · ${esc(DEVOTIONS[n]?.title||"Andacht folgt")}</strong><small>${esc(DEVOTIONS[n]?.ref||"Psalm")}</small></button>`).join(""):`<div class="notice">Du hast noch keine Andachten gespeichert. Nutze das Lesezeichen-Symbol in einer Andacht, um sie hier wiederzufinden.</div>`}`;
+ }else if(view==="settings"){
+  el.innerHTML=`<div class="kicker">Deine persönlichen Daten</div><h2 class="section-title">Einstellungen</h2><div class="settings-row"><strong>Dein Startdatum</strong><p style="font:14px Arial,sans-serif;color:#758078">${state.startDate||"Noch nicht gesetzt"}</p><small>Januar 2027 ist als vollständig geöffneter Leseabschnitt eingerichtet.</small></div><div class="settings-row"><strong>Fortschritt</strong><p style="font:14px Arial,sans-serif;color:#758078">${unlocked()} Tage freigeschaltet · ${(state.read||[]).length} gelesen · ${(state.saved||[]).length} Lesezeichen</p></div><div class="actions"><button type="button" class="primary" id="export">Fortschritt sichern</button><label class="secondary" for="importFile">Sicherung importieren</label><input id="importFile" type="file" accept="application/json"></div><div class="notice">Deine Daten werden lokal in diesem Browser gespeichert. Beim Löschen der Browserdaten können sie verloren gehen. Erstelle deshalb gelegentlich eine Sicherung und importiere sie auf einem anderen Gerät.</div>`;
+  document.getElementById("export").onclick=exportData;
+  document.getElementById("importFile").onchange=importData;
+ }
+ el.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>openDay(Number(b.dataset.day))));
+ el.querySelectorAll("[data-month]").forEach(b=>b.addEventListener("click",()=>{setView("calendar");setTimeout(()=>{let target=document.querySelectorAll(".section-title")[Number(b.dataset.month)+1];target?.scrollIntoView({behavior:"smooth"})},50)}));
+}
+function bibleUrl(ref){
+ const m=ref.match(/Psalm\s*(\d+)(?:,\s*(\d+)(?:[–-](\d+))?)?/);
+ if(!m)return "https://www.bibleserver.com/SLT";
+ const book="Psalm"+m[1];
+ const passage=m[2]?(book+","+m[2]+(m[3]?"-"+m[3]:"")):book;
+ return "https://www.bibleserver.com/SLT/"+encodeURIComponent(passage);
+}
+function devotionHTML(d,n){return `<div class="devotion"><h3>Der Bibelvers</h3><div class="verse">${esc(d.verse)}</div><h3>Der Impuls</h3>${esc(d.impulse)}<div class="quote">${d.quote?`<blockquote>${esc(d.quote)}</blockquote>`:""}</div><h3>Denk mal nach!</h3><div class="question">${esc(d.question)}</div></div><div class="actions"><button type="button" class="primary" id="markRead">${isRead(n)?"Als ungelesen markieren":"Als gelesen markieren"}</button><button type="button" class="secondary" id="bookmark">${isSaved(n)?"★ Gespeichert":"☆ Lesezeichen"}</button></div>`}
+function openDay(n){
+ if(n>unlocked())return;
+ let d=DEVOTIONS[n];let el=document.getElementById("content");
+ el.innerHTML=`<button type="button" class="secondary" id="back">← Zurück zum Kalender</button><div class="daycard" style="margin-top:16px"><div class="daymeta">TAG ${String(n).padStart(3,"0")} · ${esc(d.date||"")}</div>${d?`<h2>${esc(d.title)}</h2><div class="ref">${refLink(d.ref)}</div>${devotionHTML(d,n)}`:`<h2>Andacht ${n}</h2><div class="notice">Diese Andacht ist freigeschaltet, der Inhalt wird noch erstellt.</div>`}</div>`;
+ document.getElementById("back").onclick=()=>setView("calendar");
+ if(d){
+ document.getElementById("markRead").onclick=()=>{state.read=state.read||[];state.read=isRead(n)?state.read.filter(x=>x!==n):[...state.read,n];save();openDay(n)};
+ document.getElementById("bookmark").onclick=()=>{state.saved=state.saved||[];state.saved=isSaved(n)?state.saved.filter(x=>x!==n):[...state.saved,n];save();openDay(n)};
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mein-psalmenkalender-fortschritt.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.startDate)throw Error();state=x;save();render("settings");alert("Sicherung erfolgreich importiert.")}catch(err){alert("Die Datei konnte nicht gelesen werden.")}};r.readAsText(f)}
+async function loadDevotions(){
+ try{
+  const response=await fetch('/.netlify/functions/andachten',{cache:'no-store'});
+  if(!response.ok) throw new Error('Andachten konnten nicht geladen werden.');
+  const data=await response.json();
+  window.unlockedCount=Number(data.unlocked||0);
+  DEVOTIONS=data.devotions||{};
+  render();
+ }catch(error){
+  const el=document.getElementById('content');
+  el.innerHTML='<div class="notice">Die Andachten konnten gerade nicht geladen werden. Bitte prüfe deine Internetverbindung und lade die Seite erneut.</div>';
+ }
+}
+initStart();window.unlockedCount=0;render();loadDevotions();
+</script>
+</body></html>
