@@ -18,3 +18,9 @@ Veröffentlichung über Netlify:
 Die Tagesfreischaltung richtet sich nach dem Datum in Europe/Berlin. Vor dem 01.01.2027 wird keine Andacht ausgeliefert. Am 31.12.2027 sind alle 365 Andachten verfügbar.
 
 Hinweis zum Schutz: Die Funktion verhindert das vorzeitige Abrufen über die normale Website/API. Kein technischer Schutz kann Bildschirmfotos oder das manuelle Abschreiben bereits veröffentlichter Inhalte verhindern.
+
+
+Bibeltexte:
+- Die vollständigen Psalmverse aus der vom Nutzer bereitgestellten Lutherbibel-1912-USFM-Datei sind in die 365 Andachten übernommen.
+- Die vorhandenen Andachtstexte, Impulse, Merksätze und Fragen wurden nicht umformuliert.
+- Die Bibelstellenangabe bleibt wie im Ausgangsprojekt; ein Kapitel-Link führt zur Lutherbibel 1912.

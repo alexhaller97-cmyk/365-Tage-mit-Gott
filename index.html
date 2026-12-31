@@ -46,7 +46,7 @@ main{padding:clamp(17px,4vw,38px)}.tabs{display:flex;gap:8px;flex-wrap:wrap;marg
 input[type=file]{display:none}.settings-row{padding:16px 0;border-bottom:1px solid var(--line)}
 footer{padding:22px;text-align:center;color:var(--muted);font:11px Arial,sans-serif;border-top:1px solid var(--line)}
 @media(max-width:600px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{gap:4px}.day{border-radius:7px}.devotion{font-size:16px}}
-</style>
+.bible-source{margin:8px 0 20px;font-size:.9rem}.bible-source a{color:#536b5e;text-decoration:underline}</style>
 </head>
 <body>
 <div class="app">
@@ -98,7 +98,7 @@ document.addEventListener("click",function(event){
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function bibleUrl(ref){let path=String(ref).trim().replace(/\s+/g,"").replace(/\./g,"").replace(/[–—]/g,"-");return "https://www.bibleserver.com/SLT/"+encodeURI(path)}
-function refLink(ref){return `<a class="bible-link" href="${bibleUrl(ref)}" target="_blank" rel="noopener noreferrer" title="${esc(ref)} auf Bibleserver in Schlachter 2000 öffnen">${esc(ref)} ↗</a>`}
+function refLink(ref){return `<a class="bible-link" href="${bibleUrl(ref)}" target="_blank" rel="noopener noreferrer" title="${esc(ref)} in der Lutherbibel 1912 öffnen">${esc(ref)} ↗</a>`}
 function dayButton(n){let available=n<=unlocked(),read=isRead(n),cl=available?"available":"locked";if(read)cl+=" read";if(n===currentDay())cl+=" today";return `<button type="button" class="day ${cl}" ${available?`data-day="${n}"`:"disabled"}><span>${n}</span><small>${read?"✓":available?"Offen":"🔒"}</small></button>`}
 function render(view="home"){
  const el=document.getElementById("content");
@@ -125,13 +125,12 @@ function render(view="home"){
  el.querySelectorAll("[data-month]").forEach(b=>b.addEventListener("click",()=>{setView("calendar");setTimeout(()=>{let target=document.querySelectorAll(".section-title")[Number(b.dataset.month)+1];target?.scrollIntoView({behavior:"smooth"})},50)}));
 }
 function bibleUrl(ref){
- const m=ref.match(/Psalm\s*(\d+)(?:,\s*(\d+)(?:[–-](\d+))?)?/);
- if(!m)return "https://www.bibleserver.com/SLT";
- const book="Psalm"+m[1];
- const passage=m[2]?(book+","+m[2]+(m[3]?"-"+m[3]:"")):book;
- return "https://www.bibleserver.com/SLT/"+encodeURIComponent(passage);
+ // Lutherbibel 1912 (gemeinfreie Textfassung bei eBible.org): Kapitel-Link
+ const m=String(ref).match(/Psalm\s*(\d+)/i);
+ if(!m)return "https://ebible.org/deu1912/";
+ return "https://ebible.org/deu1912/PSA"+String(Number(m[1])).padStart(3,"0")+".htm";
 }
-function devotionHTML(d,n){return `<div class="devotion"><h3>Der Bibelvers</h3><div class="verse">${esc(d.verse)}</div><h3>Der Impuls</h3>${esc(d.impulse)}<div class="quote">${d.quote?`<blockquote>${esc(d.quote)}</blockquote>`:""}</div><h3>Denk mal nach!</h3><div class="question">${esc(d.question)}</div></div><div class="actions"><button type="button" class="primary" id="markRead">${isRead(n)?"Als ungelesen markieren":"Als gelesen markieren"}</button><button type="button" class="secondary" id="bookmark">${isSaved(n)?"★ Gespeichert":"☆ Lesezeichen"}</button></div>`}
+function devotionHTML(d,n){return `<div class="devotion"><h3>Bibeltext · Lutherbibel 1912</h3><div class="verse">${esc(d.verse)}</div><div class="bible-source"><a href="${bibleUrl(d.ref)}" target="_blank" rel="noopener"> ${esc(d.ref)} in der Lutherbibel 1912 nachlesen</a></div><h3>Der Impuls</h3>${esc(d.impulse)}<div class="quote">${d.quote?`<blockquote>${esc(d.quote)}</blockquote>`:""}</div><h3>Denk mal nach!</h3><div class="question">${esc(d.question)}</div></div><div class="actions"><button type="button" class="primary" id="markRead">${isRead(n)?"Als ungelesen markieren":"Als gelesen markieren"}</button><button type="button" class="secondary" id="bookmark">${isSaved(n)?"★ Gespeichert":"☆ Lesezeichen"}</button></div>`}
 function openDay(n){
  if(n>unlocked())return;
  let d=DEVOTIONS[n];let el=document.getElementById("content");
